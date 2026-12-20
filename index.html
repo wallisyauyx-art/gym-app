@@ -433,7 +433,7 @@ table.sets input{width:74px;font-size:1rem;background:#0d120f;border:1px solid v
           </div>
           <div style="margin-top:22px">
             <div class="eyebrow">Ready-made &amp; saved sessions</div>
-            <p class="sub" style="margin:6px 0 10px">Mutant Pull-Ups, Push / Pull / Legs and your own saved routines live on their own page.</p>
+            <p class="sub" style="margin:6px 0 10px">Mutant Pull-Ups, Push Day, Legs + Jump and your own saved routines live on their own page.</p>
             <button class="btn secondary" id="goRoutines" style="width:100%">Open Routines →</button>
           </div>
         </div>
@@ -625,6 +625,8 @@ table.sets input{width:74px;font-size:1rem;background:#0d120f;border:1px solid v
       </div>
     </div>
     <p class="note" style="margin-top:-6px">Save a backup file to keep your history, and import it on any device to pick up where you left off.</p>
+    <button class="btn" id="shareBackupBtn" style="width:100%;padding:16px 18px;font-size:1.02rem;border-radius:16px;margin-top:6px">Share backup to Muse</button>
+    <p class="note" id="backupStatus" style="margin-top:8px"></p>
     <div id="historyList" style="margin-top:14px"></div>
     </div>
   </section>
@@ -638,7 +640,7 @@ table.sets input{width:74px;font-size:1rem;background:#0d120f;border:1px solid v
     <div class="lib" id="libGrid"></div>
   </section>
 
-  <footer class="version">Workout Tracker · v2026.12.20-4</footer>
+  <footer class="version">Workout Tracker · v2026.12.20-5</footer>
 </div>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mName">
@@ -716,19 +718,34 @@ var EX = [
 ["Wall Sit","Legs","None","Hold","hold","Back flat on a wall, thighs parallel to the floor. Hold and shake.",["wall sit","back against wall sitting","sitting against wall holding"]],
 ["Superman Hold","Back","None","Hold","hold","Face down, lift arms and legs off the floor and hold.",["superman","face down lifting arms and legs","lying lifting arms legs hold"]],
 ["Kettlebell Swing","Glutes","Kettlebell","Hinge","reps","Hinge and snap hips to swing the bell to chest height — it's a hip snap, not a squat.",["kettlebell swing","swinging kettlebell","kb swing","swing bell between legs"]],
+["Scapular Pull-Up","Back","Bar","Pull","reps","Hang from the bar, arms straight. Pull your shoulder blades down and together so your body lifts a few cm — no elbow bend. The first inch of every pull-up.",["scapular pull","scap pull","shoulder blade pull up","hanging shoulder blades down","scapular pull up","scapular pull-up"]],
+["Negative Pull-Up","Back","Bar","Pull","reps","Jump or step up so your chin is over the bar, then lower yourself as slowly as you can — aim for 5 seconds down. Builds your first real pull-up.",["negative pull up","negative pull-up","negative pull ups","slow lowering pull up","lowering slowly from chin over bar","eccentric pull up"]],
+["Jump Squat","Legs","None","Squat","reps","Squat down, then explode up into a jump. Land soft on the balls of your feet and sink straight into the next rep. Quiet landings.",["jump squat","jump squats","squat jump","squat jumps","jumping squat","explosive squat jump"]],
+["Kettlebell Deadlift","Glutes","Kettlebell","Hinge","reps","Bell between your feet, flat back, push the floor away and stand tall, squeezing glutes. Hinge, don't squat it up.",["kettlebell deadlift","kb deadlift","deadlift kettlebell","picking up kettlebell","hinging kettlebell off floor"]],
 ["Farmer's Carry","Forearms","Dumbbells","Hold","hold","Heavy weights in each hand, walk tall with shoulders packed down.",["farmer carry","farmers carry","carrying heavy dumbbells walking","walking holding heavy weights","farmer's carry"]]
 ];
 var MUSCLES=["Chest","Back","Shoulders","Biceps","Triceps","Legs","Glutes","Core","Calves","Forearms"];
 var MOVES=["Push","Pull","Squat","Hinge","Hold","Curl","Raise"];
 var EQUIP=["None","Bar","Bars","Dumbbells","Barbell","Bench","Machine","Kettlebell"];
 var TEMPLATES=[
- {name:"Push",freq:"Weekly rotation",desc:"Chest · shoulders · triceps",items:[["Push-Up",4,12],["Pike Push-Up",3,8],["Dip",3,10],["Lateral Raise",3,14]]},
- {name:"Pull",freq:"Weekly rotation",desc:"Back · biceps · grip",items:[["Pull-Up",4,6],["Inverted Row",3,10],["Bicep Curl",3,12],["Dead Hang",3,30]]},
- {name:"Legs",freq:"Weekly rotation",desc:"Quads · glutes · calves",items:[["Bodyweight Squat",4,15],["Bulgarian Split Squat",3,8],["Glute Bridge",3,14],["Calf Raise",4,16]]},
- {name:"Full body",freq:"Any day",desc:"Calisthenics, no gym needed",items:[["Push-Up",3,12],["Pull-Up",3,6],["Bodyweight Squat",3,15],["Plank",3,45]]},
  {name:"Mutant Pull-Ups (cluster sets)",freq:"2×/week",desc:"2×/week · 3 cluster rounds to failure · 10s between grips, 3 min between rounds",
   note:"Cluster rounds ×3 — each round: wide-grip pull-ups to failure → rest 10s → shoulder-width pull-ups to failure → rest 10s → narrow-grip pull-ups to failure. Rest 3 min between rounds (use the 0:10 / 3:00 rest presets). Finish with 2 sets of Australian pull-ups to failure. Twice a week. Reps below are starting guesses — edit each set to what you actually got.",
-  items:[["Wide-Grip Pull-Up",3,6],["Pull-Up",3,6],["Narrow-Grip Pull-Up",3,6],["Australian Pull-Up",2,10]]}
+  items:[["Wide-Grip Pull-Up",3,6],["Pull-Up",3,6],["Narrow-Grip Pull-Up",3,6],["Australian Pull-Up",2,10]]},
+ {name:"Beginner Pull-Up Builder",freq:"2–3×/week",desc:"For your first pull-ups · dead hang → scapular → negatives",
+  note:"Bar coming? Start here. Rest 90s–2 min between sets. Dead hang: build to 30s+. Scapular pulls: small lift, straight arms. Negatives: 5 seconds down, step back up. Australian rows finish the back. When you can do 3 clean pull-ups, switch to Mutant Pull-Ups.",
+  items:[["Dead Hang",3,20],["Scapular Pull-Up",3,6],["Negative Pull-Up",4,3],["Australian Pull-Up",3,8]]},
+ {name:"Push Day (home)",freq:"2×/week",desc:"Chest · shoulders · triceps · no gym needed",
+  note:"Rest 60–90s between sets, 2 min before pike push-ups. Stop 1–2 reps before failure on push-ups; last set of diamond can go to failure. Dips on chair edges or bars — skip if shoulders pinch. Lateral raises with 3kg dumbbells, slow.",
+  items:[["Push-Up",4,12],["Pike Push-Up",3,8],["Dip",3,10],["Diamond Push-Up",2,10],["Lateral Raise",2,14,3]]},
+ {name:"Legs + Jump",freq:"1–2×/week · not Wed/Thu",desc:"Strength + jumps for power & posture · 15kg kettlebell",
+  note:"Keep this away from Thursday football (Mon/Tue or Sat best). Jumps first while fresh: 5 quiet, explosive reps, full rest. Goblet squat holding the 15kg kettlebell (or a dumbbell) at your chest. Rest 90s–2 min on squats/deadlifts, 60s elsewhere. Land soft, knees tracking over toes.",
+  items:[["Jump Squat",3,5],["Goblet Squat",4,10,15],["Kettlebell Deadlift",3,12,15],["Lunge",3,8],["Calf Raise",3,16]]},
+ {name:"Core + Posture",freq:"2–3×/week · 10 min",desc:"Plank · hollow · dead hang · stand taller",
+  note:"Rest 45–60s between sets. Quality over time: ribs down, glutes squeezed on plank. Dead hang at the end decompresses shoulders and helps posture. Easy enough to add after any session or on rest days.",
+  items:[["Plank",3,40],["Hollow Hold",3,25],["Side Plank",2,30],["Superman Hold",2,25],["Dead Hang",2,30]]},
+ {name:"Full-Body 30",freq:"Any day · 30 min",desc:"Everything in half an hour · dumbbells + bar",
+  note:"Rest 60–90s between sets, move exercise to exercise. Goblet squat with 15kg kettlebell, curls with 3kg dumbbells (slow, full range). Short on time? Drop the last exercise. Eat big after — bulk fuel.",
+  items:[["Push-Up",3,12],["Australian Pull-Up",3,10],["Goblet Squat",3,12,15],["Pike Push-Up",2,8],["Bicep Curl",2,14,3],["Plank",2,40]]}
 ];
 var EXAMPLES=[
  "Hanging from a bar pulling my chin over it, 4 sets of 8",
@@ -1308,7 +1325,7 @@ function routineExercises(r){
   if(r.exercises)return r.exercises;
   return (r.items||[]).map(function(i){
     var ex=exByName(i[0]),sets=[];
-    for(var k=0;k<i[1];k++)sets.push({kg:0,reps:i[2],done:false});
+    for(var k=0;k<i[1];k++)sets.push({kg:i[3]||0,reps:i[2],done:false});
     return {name:i[0],muscle:ex?ex[1]:"—",equip:ex?ex[2]:"—",type:ex?ex[4]:"reps",sets:sets};
   });
 }
@@ -1326,8 +1343,7 @@ function startRoutine(r,btn){
 function renderRoutines(){
   var wrap=$("routineList");if(!wrap)return;
   wrap.innerHTML="";
-  var builtins=TEMPLATES.slice().sort(function(a,b){
-    return (b.name.indexOf("Mutant")===0)-(a.name.indexOf("Mutant")===0)});
+  var builtins=TEMPLATES.slice();
   var all=builtins.map(function(t){return {r:t,builtin:true}})
     .concat(routines.map(function(r){return {r:r,builtin:false}}));
   all.forEach(function(entry){
@@ -1588,6 +1604,7 @@ function renderProgress(light){
   });
   var fsKeys=Object.keys(fsBest).sort(function(a,b){
     return fsBest[b].score-fsBest[a].score||a.localeCompare(b)});
+  renderBackupStatus();
   $("formScores").innerHTML=fsKeys.length?fsKeys.map(function(n){
     var fd=new Date(fsBest[n].date);
     return '<div class="row" style="justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line)"><b>'+esc(n)+'</b><span class="chip">Form <b>'+fsBest[n].score+'</b> · '+fd.toLocaleDateString(undefined,{day:"numeric",month:"short"})+'</span></div>';
@@ -1600,14 +1617,70 @@ function renderProgress(light){
   $("goalPick").appendChild(b);
 });
 
-/* Export / import */
-$("exportBtn").onclick=function(){
-  var blob=new Blob([JSON.stringify({app:"workout-tracker",version:3,history:past,session:session,formScores:formScores,settings:settings,routines:routines},null,2)],{type:"application/json"});
+/* Export / import / share backup */
+function backupJSON(){
+  return JSON.stringify({app:"workout-tracker",version:3,history:past,session:session,formScores:formScores,settings:settings,routines:routines},null,2);
+}
+function backupFilename(){
+  var nd=new Date();
+  return "workout-backup-"+nd.getFullYear()+"-"+("0"+(nd.getMonth()+1)).slice(-2)+"-"+("0"+nd.getDate()).slice(-2)+".json";
+}
+function lastBackupAt(){
+  try{var v=parseInt(localStorage.getItem("workout-tracker-last-backup"),10);
+    return isFinite(v)&&v>0?v:null}catch(e){return null}
+}
+function markBackup(){
+  try{localStorage.setItem("workout-tracker-last-backup",String(Date.now()))}catch(e){}
+  renderBackupStatus();
+}
+function renderBackupStatus(){
+  var el=$("backupStatus");if(!el)return;
+  var last=lastBackupAt();
+  var txt=last?("Last backup shared/exported: "+new Date(last).toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"}))
+              :"Last backup shared/exported: never";
+  if(past.length&&(!last||Date.now()-last>7*24*60*60*1000))
+    txt+=" — it's been over a week. Tap Share backup to Muse to keep your history safe. 💾";
+  el.textContent=txt;
+}
+function downloadBackup(){
+  var blob=new Blob([backupJSON()],{type:"application/json"});
   var a=document.createElement("a");a.href=URL.createObjectURL(blob);
-  var nd=new Date();a.download="workout-backup-"+nd.getFullYear()+"-"+("0"+(nd.getMonth()+1)).slice(-2)+"-"+("0"+nd.getDate()).slice(-2)+".json";a.click();
+  a.download=backupFilename();a.click();
   setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
+}
+$("exportBtn").onclick=function(){
+  downloadBackup();markBackup();
   toast("Backup downloaded.");
 };
+$("shareBackupBtn").onclick=async function(){
+  var name=backupFilename(),json=backupJSON();
+  var file=null;
+  try{file=new File([json],name,{type:"application/json"})}catch(e){}
+  if(file&&navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){
+    try{
+      await navigator.share({files:[file],title:"Workout backup",text:"My workout tracker backup — keep it safe, Muse."});
+      markBackup();toast("Backup shared — send it to Muse in chat to keep it safe.");
+    }catch(err){
+      if(err&&err.name==="AbortError")return; /* user cancelled share sheet */
+      shareBackupFallback(json);
+    }
+  }else shareBackupFallback(json);
+};
+function shareBackupFallback(json){
+  downloadBackup();
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(json).then(function(){
+      markBackup();
+      toast("Backup downloaded + copied — paste or attach it to Muse in chat.");
+    },function(){
+      markBackup();
+      toast("Backup downloaded — attach the file to Muse in chat.");
+    });
+  }else{
+    markBackup();
+    toast("Backup downloaded — attach the file to Muse in chat.");
+  }
+}
 var pendingImport=null,pendingImportTimer=null;
 function applyImport(data){
   past=sanitizePast(data.history||data.past);
@@ -1783,7 +1856,7 @@ function filmExercise(name){
     var ex=exByName(name);
     if(ex&&ex[4]==="hold")cfg=FORM_EX[7];
     else if(ex&&(ex[3]==="Squat"||ex[3]==="Hinge"))cfg=FORM_EX[1];
-    else if(["Wide-Grip Pull-Up","Narrow-Grip Pull-Up","Australian Pull-Up","Inverted Row","Chin-Up"].indexOf(name)>-1)cfg=FORM_EX[2];
+    else if(["Wide-Grip Pull-Up","Narrow-Grip Pull-Up","Australian Pull-Up","Inverted Row","Chin-Up","Scapular Pull-Up","Negative Pull-Up"].indexOf(name)>-1)cfg=FORM_EX[2];
     else if(ex&&ex[3]==="Pull")cfg=FORM_EX[2];
     else if(ex&&ex[3]==="Curl")cfg=FORM_EX[6];
     else cfg=FORM_EX[0];
