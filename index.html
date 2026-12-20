@@ -281,7 +281,7 @@ table.sets input{width:74px;font-size:1rem;background:#0d120f;border:1px solid v
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
       <span>Camera</span>
     </button>
-    <button data-view="form" data-scroll="ideas">
+    <button data-view="ideas">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5A6 6 0 1 0 7.5 11.5c.8.8 1.3 1.5 1.5 2.5"/><path d="M9 18h6M10 22h4"/></svg>
       <span>Ideas</span>
     </button>
@@ -401,9 +401,11 @@ table.sets input{width:74px;font-size:1rem;background:#0d120f;border:1px solid v
         </div>
       </div>
     </div>
+  </section>
 
-    <!-- WORKOUT IDEAS -->
-    <div id="ideas" style="margin-top:34px">
+  <!-- WORKOUT IDEAS -->
+  <section class="view" id="view-ideas">
+    <div id="ideas">
       <div class="eyebrow">Don't know what to train?</div>
       <h2 style="font-size:clamp(1.8rem,5vw,2.6rem);font-weight:900;margin:6px 0 8px">Workout ideas</h2>
       <p class="sub" style="max-width:640px">Tell me the focus, time and kit you've got — I'll build the session. Film any exercise to check your form, or load the whole thing into today's workout.</p>
@@ -434,7 +436,6 @@ table.sets input{width:74px;font-size:1rem;background:#0d120f;border:1px solid v
       </div>
     </div>
   </section>
-
 
   <!-- LOG (describe it) -->
   <section class="view" id="view-today">
@@ -608,7 +609,7 @@ table.sets input{width:74px;font-size:1rem;background:#0d120f;border:1px solid v
     <div class="lib" id="libGrid"></div>
   </section>
 
-  <footer class="version">Workout Tracker · v2026.12.20-2</footer>
+  <footer class="version">Workout Tracker · v2026.12.20-3</footer>
 </div>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mName">
@@ -2454,34 +2455,25 @@ function moveTabIndicator(animate){
     if(animate===false)requestAnimationFrame(function(){ind.style.transition=""});
   })});
 }
-function setActiveTab(v,scrollId){
+function setActiveTab(v){
   document.querySelectorAll("nav.tabs button").forEach(function(b){
-    var on=b.dataset.view===v&&(scrollId?b.dataset.scroll===scrollId:!b.dataset.scroll);
+    var on=b.dataset.view===v;
     b.classList.toggle("active",on);
     if(on)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");
   });
   moveTabIndicator(true);
 }
-function switchView(v,scrollId){
+function switchView(v){
   if(v!=="form")leaveCamera();
   if(v==="progress"){renderHistory();renderProgress()}
-  setActiveTab(v,scrollId);
+  setActiveTab(v);
   document.querySelectorAll(".view").forEach(function(s){s.classList.toggle("active",s.id==="view-"+v)});
-  var smooth=!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches);
-  if(scrollId){var el=$(scrollId);if(el){el.scrollIntoView({behavior:smooth?"smooth":"auto",block:"start"});return}}
-  window.scrollTo({top:0,behavior:smooth?"smooth":"auto"});
+  window.scrollTo(0,0);
 }
 document.querySelectorAll("nav.tabs button").forEach(function(b){
-  b.onclick=function(){switchView(b.dataset.view,b.dataset.scroll||null)};
+  b.onclick=function(){switchView(b.dataset.view)};
 });
 window.addEventListener("resize",function(){moveTabIndicator(false)});
-if("IntersectionObserver" in window){
-  var ideasEl=$("ideas");
-  new IntersectionObserver(function(entries){
-    if(!$("view-form").classList.contains("active"))return;
-    setActiveTab("form",entries[0].isIntersecting?"ideas":null);
-  },{rootMargin:"-35% 0px -55% 0px"}).observe(ideasEl);
-}
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){moveTabIndicator(false)});
 function renderAll(){
   renderSession();renderToday();
