@@ -24,7 +24,7 @@
   --radius:20px;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:calc(12px + env(safe-area-inset-top,0px))}
 body{margin:0;background:radial-gradient(900px 500px at 85% -10%,#1d2b1a 0,transparent 60%),var(--bg);color:var(--text);font-family:Manrope,system-ui,sans-serif;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;min-height:44px;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
@@ -32,7 +32,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 ::selection{background:var(--lime);color:var(--lime-ink)}
 .wrap{max-width:1120px;margin:0 auto;padding:calc(20px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 56px max(16px,env(safe-area-inset-left,0px))}
 h1,h2,h3{font-family:Archivo,Manrope,sans-serif;margin:0;letter-spacing:-.02em}
-.top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin:6px 0 18px}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin:6px 0 18px;scroll-margin-top:calc(12px + env(safe-area-inset-top,0px))}
 .date{color:var(--muted);font-weight:700;font-size:.9rem}
 .top h1{font-size:clamp(2rem,6vw,3.4rem);font-weight:900;line-height:.95}
 .top h1 span{color:var(--lime)}
@@ -41,7 +41,7 @@ h1,h2,h3{font-family:Archivo,Manrope,sans-serif;margin:0;letter-spacing:-.02em}
 @media(max-width:560px){.top{align-items:flex-start}.streak{width:100%}.stat{min-width:0;padding:10px 6px}}
 .stat b{font-family:Archivo;font-size:1.5rem;display:block;line-height:1}
 .stat small{color:var(--muted);font-weight:700}
-nav.tabs{position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:6px;margin-bottom:20px;box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
+nav.tabs{position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:6px;margin-bottom:20px;box-shadow:inset 0 1px 0 rgba(255,255,255,.04);scroll-margin-top:calc(12px + env(safe-area-inset-top,0px))}
 .tab-indicator{position:absolute;top:0;left:0;width:0;height:0;background:var(--lime);border-radius:14px;transition:transform .34s cubic-bezier(.22,1,.36,1),width .34s cubic-bezier(.22,1,.36,1),height .34s cubic-bezier(.22,1,.36,1);will-change:transform,width}
 nav.tabs button{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:8px;background:transparent;border:0;border-radius:14px;padding:11px 6px;min-height:48px;font-weight:800;font-size:.94rem;color:var(--muted);transition:color .2s ease;-webkit-tap-highlight-color:transparent}
 nav.tabs button svg{width:20px;height:20px;flex:none;transition:transform .18s ease}
@@ -170,8 +170,11 @@ table.sets input{width:74px;font-size:1rem;background:#0d120f;border:1px solid v
 /* ---- Camera / form check ---- */
 .formgrid{display:grid;grid-template-columns:1.65fr .85fr;gap:16px;align-items:start}
 @media(max-width:920px){.formgrid{grid-template-columns:1fr}}
-.stage{position:relative;background:#050807;border:1px solid var(--line);border-radius:24px;overflow:hidden;aspect-ratio:16/10;min-height:320px}
+.stage{position:relative;background:#050807;border:1px solid var(--line);border-radius:24px;overflow:hidden;aspect-ratio:16/10;min-height:320px;scroll-margin-top:calc(12px + env(safe-area-inset-top,0px))}
 @media(max-width:640px){.stage{aspect-ratio:3/4;max-height:70dvh}}
+/* Idle/empty state sizes to its content so nothing (incl. privacy note) is clipped */
+.stage.idle{aspect-ratio:auto;max-height:none;min-height:0}
+.stage.idle .stage-empty{position:relative;inset:auto}
 .stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;background:#050807}
 .stage video.mirror{transform:scaleX(-1)}
 .stage canvas.pose{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
@@ -182,10 +185,17 @@ table.sets input{width:74px;font-size:1rem;background:#0d120f;border:1px solid v
 .guide i:nth-child(2){top:-3px;right:-3px;border-left:0;border-bottom:0;border-radius:0 14px 0 0}
 .guide i:nth-child(3){bottom:-3px;left:-3px;border-right:0;border-top:0;border-radius:0 0 0 14px}
 .guide i:nth-child(4){bottom:-3px;right:-3px;border-left:0;border-top:0;border-radius:0 0 14px 0}
-.stage-empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:28px;background:radial-gradient(560px 320px at 50% 38%,#18251a 0,transparent 70%)}
+.stage-empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;background:radial-gradient(560px 320px at 50% 38%,#18251a 0,transparent 70%)}
 .stage-empty h2{font-size:clamp(1.7rem,5vw,2.5rem);font-weight:900;line-height:1.02;margin:14px 0 8px}
 .stage-empty p{color:var(--muted);line-height:1.55;max-width:420px;margin:0 auto 20px}
 .camicon{width:76px;height:76px;border-radius:50%;background:#1d2b1a;color:var(--lime);display:grid;place-items:center;margin:0 auto}
+@media(max-width:640px){
+  .stage-empty{padding:22px 18px}
+  .stage-empty h2{font-size:clamp(1.55rem,7.5vw,2rem);margin:12px 0 8px}
+  .stage-empty p{line-height:1.5;margin-bottom:16px}
+  .stage-empty .note{font-size:.8rem;line-height:1.45}
+  .camicon{width:60px;height:60px}
+}
 .hud{position:absolute;top:14px;left:14px;right:14px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;pointer-events:none}
 .hudpill{background:rgba(5,10,7,.72);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:7px 14px;font-weight:900;font-size:.9rem;display:none;align-items:center;gap:8px}
 .hudpill.show{display:inline-flex}
@@ -290,7 +300,7 @@ table.sets input{width:74px;font-size:1rem;background:#0d120f;border:1px solid v
   <section class="view active" id="view-form">
     <div class="formgrid">
       <div>
-        <div class="stage" id="stage">
+        <div class="stage idle" id="stage">
           <video id="camVideo" playsinline muted aria-label="Camera preview and recorded video"></video>
           <canvas class="pose" id="poseCanvas"></canvas>
           <div class="guide" id="guide"><i></i><i></i><i></i><i></i></div>
@@ -346,7 +356,7 @@ table.sets input{width:74px;font-size:1rem;background:#0d120f;border:1px solid v
           <button id="skeletonToggle" class="on" aria-pressed="true">Skeleton overlay</button>
           <button id="mirrorToggle" aria-pressed="false">Mirror</button>
           <button id="countdownToggle" class="on" aria-pressed="true">3s countdown</button>
-          <button id="uploadBtn2">Upload a video instead</button>
+          <button id="uploadBtn2" style="display:none">Upload a video instead</button>
         </div>
         <input type="file" id="videoFile" accept="video/*" hidden>
         <p class="note" id="camNote" style="margin-top:10px"></p>
@@ -1652,7 +1662,10 @@ function updateCamButtons(){
 }
 function setStageMode(mode){
   cam.mode=mode;
+  $("stage").classList.toggle("idle",mode==="idle");
   $("stageEmpty").style.display=mode==="idle"?"grid":"none";
+  /* Idle already has "Upload a video" in the stage — chip only once camera/playback */
+  $("uploadBtn2").style.display=mode==="idle"?"none":"";
   $("guide").style.display=(mode==="preview"||mode==="recording")?"block":"none";
   $("camControls").style.display=(mode==="preview"||mode==="recording")?"flex":"none";
   $("playbackControls").style.display=mode==="playback"?"flex":"none";
