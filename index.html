@@ -133,6 +133,80 @@ table.sets input{width:74px;background:#0d120f;border:1px solid var(--line);bord
 .kv small{color:var(--muted);font-weight:800;display:block}
 .kv b{font-family:Archivo;font-size:1.15rem}
 .note{color:var(--faint);font-size:.88rem;line-height:1.5}
+/* ---- Camera / form check ---- */
+.formgrid{display:grid;grid-template-columns:1.65fr .85fr;gap:16px;align-items:start}
+@media(max-width:920px){.formgrid{grid-template-columns:1fr}}
+.stage{position:relative;background:#050807;border:1px solid var(--line);border-radius:24px;overflow:hidden;aspect-ratio:16/10;min-height:320px}
+@media(max-width:640px){.stage{aspect-ratio:3/4;max-height:70vh}}
+.stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;background:#050807}
+.stage video.mirror{transform:scaleX(-1)}
+.stage canvas.pose{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.stage canvas.pose.mirror{transform:scaleX(-1)}
+.guide{position:absolute;inset:14px;border:1.5px dashed rgba(185,242,75,.35);border-radius:16px;pointer-events:none}
+.guide i{position:absolute;width:26px;height:26px;border:3px solid var(--lime);opacity:.9}
+.guide i:nth-child(1){top:-3px;left:-3px;border-right:0;border-bottom:0;border-radius:14px 0 0 0}
+.guide i:nth-child(2){top:-3px;right:-3px;border-left:0;border-bottom:0;border-radius:0 14px 0 0}
+.guide i:nth-child(3){bottom:-3px;left:-3px;border-right:0;border-top:0;border-radius:0 0 0 14px}
+.guide i:nth-child(4){bottom:-3px;right:-3px;border-left:0;border-top:0;border-radius:0 0 14px 0}
+.stage-empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:28px;background:radial-gradient(560px 320px at 50% 38%,#18251a 0,transparent 70%)}
+.stage-empty h2{font-size:clamp(1.7rem,5vw,2.5rem);font-weight:900;line-height:1.02;margin:14px 0 8px}
+.stage-empty p{color:var(--muted);line-height:1.55;max-width:420px;margin:0 auto 20px}
+.camicon{width:76px;height:76px;border-radius:50%;background:#1d2b1a;color:var(--lime);display:grid;place-items:center;margin:0 auto}
+.hud{position:absolute;top:14px;left:14px;right:14px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;pointer-events:none}
+.hudpill{background:rgba(5,10,7,.72);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:7px 14px;font-weight:900;font-size:.9rem;display:none;align-items:center;gap:8px}
+.hudpill.show{display:inline-flex}
+.recdot{width:11px;height:11px;border-radius:50%;background:#ff4b3e;animation:pulse 1s infinite}
+.repbig{text-align:right;background:rgba(5,10,7,.72);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:8px 16px;display:none}
+.repbig.show{display:block}
+.repbig b{font-family:Archivo;font-size:2.6rem;font-weight:900;line-height:1;color:var(--lime);display:block}
+.repbig small{color:var(--muted);font-weight:900;letter-spacing:.1em;text-transform:uppercase;font-size:.68rem}
+.cuepill{position:absolute;left:50%;transform:translateX(-50%);bottom:16px;max-width:92%;background:rgba(5,10,7,.78);backdrop-filter:blur(6px);border:1px solid rgba(185,242,75,.45);color:var(--text);border-radius:999px;padding:10px 18px;font-weight:800;text-align:center;display:none;pointer-events:none}
+.cuepill.show{display:block}
+.cuepill.warn{border-color:var(--amber);color:var(--amber)}
+.countdown{position:absolute;inset:0;display:none;place-items:center;background:rgba(4,8,6,.45);font-family:Archivo;font-size:7rem;font-weight:900;color:var(--lime);pointer-events:none}
+.countdown.show{display:grid}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.controls .btn{flex:1;min-width:140px;padding:16px 18px;font-size:1.02rem;border-radius:16px}
+.recbtn{background:#ff4b3e!important;color:#fff!important}
+.recbtn .dot{display:inline-block;width:12px;height:12px;border-radius:50%;background:#fff;margin-right:9px;vertical-align:1px}
+.stopbtn{background:#fff!important;color:#111!important}
+.toggles{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.toggles button{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:9px 15px;font-weight:800;color:var(--muted)}
+.toggles button.on{border-color:var(--lime);color:var(--lime)}
+.playbar{display:none;gap:10px;align-items:center;margin-top:14px;flex-wrap:wrap}
+.playbar.show{display:flex}
+.playbar input[type=range]{flex:1;min-width:140px;accent-color:var(--lime);height:32px}
+.playbar .time{font-family:Archivo;font-weight:800;color:var(--muted);min-width:92px;text-align:center}
+.speeds{display:flex;gap:6px}
+.speeds button{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-weight:900;color:var(--muted)}
+.speeds button.on{background:var(--lime);color:var(--lime-ink);border-color:var(--lime)}
+.scanbar{display:none;margin-top:12px}
+.scanbar.show{display:block}
+.checkrow{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+.checkrow:last-child{border-bottom:0}
+.checkbadge{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:900;background:#1d2b1a;color:var(--lime)}
+.checkbadge.warn{background:#2e2410;color:var(--amber)}
+.checkbadge.na{background:var(--panel2);color:var(--faint)}
+.checkrow b{display:block}
+.checkrow small{color:var(--muted);line-height:1.45;display:block;margin-top:2px}
+.scorewrap{display:flex;gap:16px;align-items:center}
+.scorebig{font-family:Archivo;font-size:3.6rem;font-weight:900;line-height:1;color:var(--lime)}
+.replist{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.replist button{background:#0d120f;border:1px solid var(--line);border-radius:12px;padding:9px 13px;font-weight:800;text-align:left}
+.replist button small{color:var(--muted);display:block;font-weight:700}
+.replist button.shallow{border-color:#5a4517;color:var(--amber)}
+.idea-row{display:flex;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.idea-row:last-child{border-bottom:0}
+.idea-num{flex:none;width:40px;height:40px;border-radius:13px;background:#1d2b1a;color:var(--lime);display:grid;place-items:center;font-family:Archivo;font-weight:900}
+.idea-row .grow{flex:1;min-width:0}
+.idea-row b{font-family:Archivo;font-size:1.08rem}
+.idea-row small{color:var(--muted);display:block;line-height:1.45;margin-top:2px}
+.idea-row .btn{flex:none;padding:10px 14px}
+@media(max-width:560px){.idea-row{flex-wrap:wrap}.idea-row .grow{flex-basis:calc(100% - 56px)}}
+.statgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.statgrid div{background:#0d120f;border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+.statgrid small{color:var(--muted);font-weight:800;display:block}
+.statgrid b{font-family:Archivo;font-size:1.5rem}
 </style>
 </head>
 <body>
@@ -140,7 +214,7 @@ table.sets input{width:74px;background:#0d120f;border:1px solid var(--line);bord
   <header class="top">
     <div>
       <div class="date" id="todayLine"></div>
-      <h1>What did<br>you <span>do?</span></h1>
+      <h1>Film it.<br><span>Fix your form.</span></h1>
     </div>
     <div class="streak">
       <div class="stat"><b id="statStreak">0</b><small>day streak</small></div>
@@ -150,15 +224,147 @@ table.sets input{width:74px;background:#0d120f;border:1px solid var(--line);bord
   </header>
 
   <nav class="tabs" aria-label="Sections">
-    <button data-view="today" class="active">Record</button>
+    <button data-view="form" class="active">Camera</button>
+    <button data-view="form" data-scroll="ideas">Workout ideas</button>
+    <button data-view="today">Log</button>
     <button data-view="workout">Workout <span id="navCount"></span></button>
-    <button data-view="history">History</button>
     <button data-view="progress">Progress</button>
     <button data-view="library">Exercises</button>
   </nav>
 
-  <!-- RECORD -->
-  <section class="view active" id="view-today">
+  <!-- CAMERA / FORM CHECK -->
+  <section class="view active" id="view-form">
+    <div class="formgrid">
+      <div>
+        <div class="stage" id="stage">
+          <video id="camVideo" playsinline muted></video>
+          <canvas class="pose" id="poseCanvas"></canvas>
+          <div class="guide" id="guide"><i></i><i></i><i></i><i></i></div>
+          <div class="stage-empty" id="stageEmpty">
+            <div>
+              <div class="camicon">
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+              </div>
+              <h2>Prop your phone up.<br>Record a set.</h2>
+              <p id="stageHint">Pick an exercise, turn the camera on, and get your whole body in frame. I'll count reps and check your form while you move.</p>
+              <div class="row" style="justify-content:center">
+                <button class="btn" id="camOnBtn" style="padding:16px 26px;font-size:1.05rem">Turn on camera</button>
+                <button class="btn secondary" id="uploadBtn" style="padding:16px 22px">Upload a video</button>
+              </div>
+              <p class="note" style="margin:16px 0 0">Video stays on this device — nothing is uploaded anywhere.</p>
+            </div>
+          </div>
+          <div class="hud">
+            <span class="hudpill" id="recPill"><span class="recdot"></span><span id="recTime">0:00</span></span>
+            <span class="hudpill" id="posePill">Looking for your body…</span>
+            <div class="repbig" id="repBig"><b id="repCount">0</b><small id="repLabel">reps</small></div>
+          </div>
+          <div class="cuepill" id="cuePill"></div>
+          <div class="countdown" id="countdown">3</div>
+        </div>
+
+        <div class="controls" id="camControls" style="display:none">
+          <button class="btn recbtn" id="recordBtn"><span class="dot"></span>Record set</button>
+          <button class="btn stopbtn" id="stopBtn" style="display:none">■ Stop</button>
+          <button class="btn secondary" id="flipBtn" style="flex:0 1 auto;min-width:110px">Flip camera</button>
+          <button class="btn ghost" id="camOffBtn" style="flex:0 1 auto;min-width:110px">Camera off</button>
+        </div>
+        <div class="controls" id="playbackControls" style="display:none">
+          <button class="btn" id="analyseBtn">Analyse my form</button>
+          <button class="btn secondary" id="againBtn" style="flex:0 1 auto;min-width:130px">Record again</button>
+          <a class="btn ghost" id="downloadBtn" download="form-check.webm" style="flex:0 1 auto;min-width:120px;text-align:center;text-decoration:none;display:grid;place-items:center">Download</a>
+        </div>
+        <div class="playbar" id="playbar">
+          <button class="btn secondary" id="playBtn" style="min-width:96px">Play</button>
+          <input type="range" id="seekBar" min="0" max="1000" value="0" aria-label="Seek through video">
+          <span class="time" id="playTime">0:00 / 0:00</span>
+          <div class="speeds" id="speeds">
+            <button data-speed="0.25">¼×</button>
+            <button data-speed="0.5">½×</button>
+            <button data-speed="1" class="on">1×</button>
+          </div>
+        </div>
+        <div class="scanbar" id="scanbar">
+          <p class="note" id="scanLabel" style="margin:0">Scanning your video frame by frame…</p>
+          <div class="bar"><i id="scanFill"></i></div>
+        </div>
+        <div class="toggles">
+          <button id="skeletonToggle" class="on">Skeleton overlay</button>
+          <button id="mirrorToggle">Mirror</button>
+          <button id="countdownToggle" class="on">3s countdown</button>
+          <button id="uploadBtn2">Upload a video instead</button>
+        </div>
+        <input type="file" id="videoFile" accept="video/*" capture="environment" hidden>
+        <p class="note" id="camNote" style="margin-top:10px"></p>
+      </div>
+
+      <div>
+        <div class="card">
+          <div class="eyebrow">What are you filming?</div>
+          <h2 id="formExName">Push-Up</h2>
+          <p class="sub" id="formExHint"></p>
+          <div class="pick" id="formPick"></div>
+          <div class="statgrid">
+            <div><small id="liveRepsLabel">Reps counted</small><b id="liveReps">0</b></div>
+            <div><small id="liveAngleLabel">Elbow angle</small><b id="liveAngle">—</b></div>
+            <div><small>Deepest point</small><b id="liveDepth">—</b></div>
+            <div><small>Body line</small><b id="liveBody">—</b></div>
+          </div>
+          <p class="sub" id="formCue" style="margin:0"></p>
+          <button class="btn secondary" id="logFilmedBtn" style="width:100%;margin-top:14px;display:none">Log these reps to today's workout</button>
+        </div>
+        <div class="card" id="reportCard" style="display:none">
+          <div class="eyebrow">Form report</div>
+          <div class="scorewrap" style="margin:8px 0 4px">
+            <div class="scorebig" id="scoreBig">—</div>
+            <div>
+              <h2 id="reportTitle" style="margin:0">Your set</h2>
+              <p class="sub" id="reportSub" style="margin:4px 0 0"></p>
+            </div>
+          </div>
+          <div id="reportChecks"></div>
+          <div class="replist" id="repList"></div>
+          <p class="note" style="margin:12px 0 0">Read from joint angles on camera — a side-on view with your whole body in frame reads best. Tap a rep to jump to it in the video.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- WORKOUT IDEAS -->
+    <div id="ideas" style="margin-top:34px">
+      <div class="eyebrow">Don't know what to train?</div>
+      <h2 style="font-size:clamp(1.8rem,5vw,2.6rem);font-weight:900;margin:6px 0 8px">Workout ideas</h2>
+      <p class="sub" style="max-width:640px">Tell me the focus, time and kit you've got — I'll build the session. Film any exercise to check your form, or load the whole thing into today's workout.</p>
+      <div class="grid">
+        <div class="card">
+          <label class="f" style="margin-top:0">Focus</label>
+          <div class="pick" id="ideaFocus"></div>
+          <label class="f">Time you've got</label>
+          <div class="pick" id="ideaTime"></div>
+          <label class="f">Kit you've got</label>
+          <div class="pick" id="ideaKit"></div>
+          <div class="row" style="margin-top:20px">
+            <button class="btn" id="ideaGenBtn" style="flex:1">Give me a workout</button>
+            <button class="btn ghost" id="ideaShuffleBtn">Shuffle</button>
+          </div>
+          <div style="margin-top:22px">
+            <div class="eyebrow">Ready-made sessions</div>
+            <div id="templates"></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="eyebrow" id="ideaEyebrow">Today's idea</div>
+          <h2 id="ideaTitle">Full body</h2>
+          <p class="sub" id="ideaSub"></p>
+          <div id="ideaList"></div>
+          <button class="btn" id="ideaAddAll" style="width:100%;margin-top:16px">Add whole workout &amp; start</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- LOG (describe it) -->
+  <section class="view" id="view-today">
     <div class="grid">
       <div>
         <div class="card">
@@ -218,12 +424,6 @@ table.sets input{width:74px;background:#0d120f;border:1px solid var(--line);bord
           <div id="todayList"></div>
           <button class="btn" id="goWorkout" style="width:100%;margin-top:14px;display:none">Open workout &amp; tick sets off</button>
         </div>
-        <div class="card">
-          <div class="eyebrow">Or start a session</div>
-          <h2>Templates</h2>
-          <p class="sub">Loads the exercises with suggested sets — you just tick them off as you go.</p>
-          <div id="templates"></div>
-        </div>
       </div>
     </div>
   </section>
@@ -274,20 +474,6 @@ table.sets input{width:74px;background:#0d120f;border:1px solid var(--line);bord
     </div>
   </section>
 
-  <!-- HISTORY -->
-  <section class="view" id="view-history">
-    <div class="row" style="justify-content:space-between;margin-bottom:14px">
-      <h2 style="font-size:1.7rem">History</h2>
-      <div class="row">
-        <button class="btn secondary" id="exportBtn">Export backup</button>
-        <button class="btn secondary" id="importBtn">Import</button>
-        <input type="file" id="importFile" accept="application/json" hidden>
-      </div>
-    </div>
-    <p class="note" style="margin-top:-6px">Save a backup file to keep your history, and import it on any device to pick up where you left off.</p>
-    <div id="historyList" style="margin-top:14px"></div>
-  </section>
-
   <!-- PROGRESS -->
   <section class="view" id="view-progress">
     <div class="grid">
@@ -317,12 +503,24 @@ table.sets input{width:74px;background:#0d120f;border:1px solid var(--line);bord
         </div>
       </div>
     </div>
+    <div style="margin-top:30px">
+    <div class="row" style="justify-content:space-between;margin-bottom:14px">
+      <h2 style="font-size:1.7rem">History</h2>
+      <div class="row">
+        <button class="btn secondary" id="exportBtn">Export backup</button>
+        <button class="btn secondary" id="importBtn">Import</button>
+        <input type="file" id="importFile" accept="application/json" hidden>
+      </div>
+    </div>
+    <p class="note" style="margin-top:-6px">Save a backup file to keep your history, and import it on any device to pick up where you left off.</p>
+    <div id="historyList" style="margin-top:14px"></div>
+    </div>
   </section>
 
   <!-- LIBRARY -->
   <section class="view" id="view-library">
     <h2 style="font-size:1.7rem;margin-bottom:6px">Exercise library</h2>
-    <p class="sub">For browsing and form cues. Day to day, just describe what you did on the Record tab.</p>
+    <p class="sub">For browsing and form cues. Film any of them from the Camera tab, or describe what you did on the Log tab.</p>
     <input class="search" id="libSearch" type="search" placeholder="Search exercises, muscles, equipment…" aria-label="Search exercises">
     <div class="pick" id="libFilter" style="margin-bottom:16px"></div>
     <div class="lib" id="libGrid"></div>
@@ -341,7 +539,10 @@ table.sets input{width:74px;background:#0d120f;border:1px solid var(--line);bord
       <div><small>Your best set</small><b id="mBest">—</b></div>
       <div><small>Times logged</small><b id="mTimes">0</b></div>
     </div>
-    <button class="btn" id="mAdd" style="width:100%">Add to today's workout</button>
+    <div class="row">
+      <button class="btn" id="mFilm" style="flex:1">Film my form</button>
+      <button class="btn secondary" id="mAdd" style="flex:1">Add to today's workout</button>
+    </div>
   </div>
 </div>
 <div class="toast" id="toast"></div>
@@ -694,7 +895,7 @@ $("finishBtn").onclick=function(){
   });
   session={startedAt:null,exercises:[]};
   toast("Workout saved — "+t.sets+" sets, "+t.reps+" reps.");
-  renderAll();switchView("history");
+  renderAll();switchView("progress");
 };
 $("clearBtn").onclick=function(){
   if(!session.exercises.length)return;
@@ -911,14 +1112,701 @@ $("mAdd").onclick=function(){
   toast(modalEx[0]+" added — tick sets off as you go.");
 };
 
+/* ---------- Camera form check ---------- */
+var FORM_EX=[
+ {name:"Push-Up",label:"Push-Up",joint:"elbow",down:100,up:150,depthGood:95,view:"Side-on, phone low",bodyCheck:true,
+  hint:"Side-on, phone low to the floor. Whole body in frame — head to heels.",
+  checks:["Chest nearly touches the floor","Body in one straight line, no sagging hips","Lock arms out at the top"]},
+ {name:"Bodyweight Squat",label:"Squat",joint:"knee",down:105,up:158,depthGood:100,view:"Side-on",bodyCheck:false,
+  hint:"Side-on so I can see your depth. Whole body in frame, feet visible.",
+  checks:["Hips drop to knee height or below","Chest stays up, back flat","Stand fully tall at the top"]},
+ {name:"Pull-Up",label:"Pull-Up",joint:"elbow",down:80,up:150,depthGood:75,view:"Front-on or side-on",bodyCheck:true,
+  hint:"Front-on or side-on — bar and feet both in frame.",
+  checks:["Chin clearly over the bar","Straight arms at the bottom","No swinging or kicking"]},
+ {name:"Dip",label:"Dip",joint:"elbow",down:100,up:152,depthGood:95,view:"Side-on",bodyCheck:true,
+  hint:"Side-on, whole body in frame including the bars or chair.",
+  checks:["Upper arms reach parallel","Torso tall, slight lean only","Lock out at the top"]},
+ {name:"Lunge",label:"Lunge",joint:"knee",down:110,up:155,depthGood:105,view:"Side-on",bodyCheck:false,
+  hint:"Side-on. Step toward or away from the camera, not across it.",
+  checks:["Back knee drops toward the floor","Front knee tracks over toes","Torso stays upright"]},
+ {name:"Pike Push-Up",label:"Pike Push-Up",joint:"elbow",down:105,up:150,depthGood:100,view:"Side-on",bodyCheck:false,
+  hint:"Side-on, hips high. Whole body in frame.",
+  checks:["Top of head lowers toward the floor","Hips stay high the whole set","Lock out at the top"]},
+ {name:"Bicep Curl",label:"Curl",joint:"elbow",down:60,up:145,depthGood:55,view:"Side-on",bodyCheck:false,
+  hint:"Side-on so I can see the full curl. Elbows in frame.",
+  checks:["Curl all the way up","Elbows pinned, no swinging","Lower slowly to straight arms"]},
+ {name:"Plank",label:"Plank",joint:null,down:0,up:0,depthGood:0,view:"Side-on, phone low",bodyCheck:true,hold:true,
+  hint:"Side-on, phone low. Head to heels in frame — I'll time your hold and watch your hip line.",
+  checks:["Body in one straight line","Hips not sagging or piked up","Brace like a punch is coming"]}
+];
+var formCfg=FORM_EX[0];
+var cam={stream:null,facing:"environment",mode:"idle",recorder:null,chunks:[],blobUrl:null,
+  recStart:0,recTimer:null,countTimer:null,mirror:false,skeleton:true,countdown:true,scanning:false};
+var metrics=null;
+function freshMetrics(){return {reps:[],samples:[],phase:"up",repStart:0,repMin:999,repPeak:0,
+  deepest:999,goodFrames:0,totalFrames:0,holdStart:0,holdBest:0,lastT:0}}
+metrics=freshMetrics();
+var video=$("camVideo"),poseCanvas=$("poseCanvas"),pctx=poseCanvas.getContext("2d");
+
+function setFormExercise(cfg,announce){
+  formCfg=cfg;
+  Array.prototype.forEach.call($("formPick").children,function(c){c.classList.toggle("sel",c.textContent===cfg.label)});
+  $("formExName").textContent=cfg.label;
+  $("formExHint").textContent=cfg.hint;
+  $("stageHint").textContent=cfg.hint+" Then record a set — I'll count reps and check your form while you move.";
+  var ex=exByName(cfg.name);
+  $("formCue").innerHTML="<b>Form checklist</b><br>"+cfg.checks.map(function(c){return "· "+esc(c)}).join("<br>")+(ex?"<br><span class='note'>"+esc(ex[5])+"</span>":"");
+  $("liveAngleLabel").textContent=cfg.hold?"Hold time":(cfg.joint==="knee"?"Knee angle":"Elbow angle");
+  $("liveRepsLabel").textContent=cfg.hold?"Best hold":"Reps counted";
+  $("repLabel").textContent=cfg.hold?"seconds":"reps";
+  if(cam.mode!=="recording"){metrics=freshMetrics();paintLive(null);$("reportCard").style.display="none";$("logFilmedBtn").style.display="none"}
+  if(announce)toast(cfg.label+" — "+cfg.view.toLowerCase()+".");
+}
+FORM_EX.forEach(function(cfg){
+  var b=document.createElement("button");b.textContent=cfg.label;
+  b.onclick=function(){setFormExercise(cfg,true)};
+  $("formPick").appendChild(b);
+});
+function filmExercise(name){
+  var cfg=null;
+  FORM_EX.forEach(function(c){if(c.name===name)cfg=c});
+  if(!cfg){ /* nearest match by joint/movement */
+    var ex=exByName(name);
+    if(ex&&ex[4]==="hold")cfg=FORM_EX[7];
+    else if(ex&&(ex[3]==="Squat"||ex[3]==="Hinge"))cfg=FORM_EX[1];
+    else if(ex&&ex[3]==="Pull")cfg=FORM_EX[2];
+    else if(ex&&ex[3]==="Curl")cfg=FORM_EX[6];
+    else cfg=FORM_EX[0];
+    toast("Filming as "+cfg.label+" — closest form check for "+name+".");
+  }
+  setFormExercise(cfg,false);
+  switchView("form");
+  $("stage").scrollIntoView({behavior:"smooth",block:"start"});
+}
+$("mFilm").onclick=function(){
+  if(!modalEx)return;
+  $("modal").classList.remove("show");
+  filmExercise(modalEx[0]);
+};
+
+function camNote(msg){$("camNote").textContent=msg||""}
+function setStageMode(mode){
+  cam.mode=mode;
+  $("stageEmpty").style.display=mode==="idle"?"grid":"none";
+  $("guide").style.display=(mode==="preview"||mode==="recording")?"block":"none";
+  $("camControls").style.display=(mode==="preview"||mode==="recording")?"flex":"none";
+  $("playbackControls").style.display=mode==="playback"?"flex":"none";
+  $("playbar").className="playbar"+(mode==="playback"?" show":"");
+  $("recordBtn").style.display=mode==="preview"?"block":"none";
+  $("stopBtn").style.display=mode==="recording"?"block":"none";
+  $("flipBtn").style.display=mode==="preview"?"block":"none";
+  $("camOffBtn").style.display=mode==="preview"?"block":"none";
+  $("recPill").className="hudpill"+(mode==="recording"?" show":"");
+  $("repBig").className="repbig"+((mode==="recording"||mode==="preview")?" show":"");
+  if(mode==="idle"||mode==="playback"){$("cuePill").className="cuepill";$("posePill").className="hudpill"}
+}
+function applyMirror(){
+  var on=cam.mirror&&cam.mode!=="playback";
+  video.classList.toggle("mirror",on);
+  poseCanvas.classList.toggle("mirror",on);
+  $("mirrorToggle").classList.toggle("on",cam.mirror);
+}
+async function startCamera(){
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+    camNote("Camera isn't available in this browser view. Upload a video of your set instead — analysis works the same.");
+    toast("No camera access here — upload a video instead.");
+    return false;
+  }
+  stopStream();
+  try{
+    cam.stream=await navigator.mediaDevices.getUserMedia({
+      video:{facingMode:cam.facing,width:{ideal:1280},height:{ideal:720}},audio:false});
+  }catch(e){
+    try{cam.stream=await navigator.mediaDevices.getUserMedia({video:true,audio:false})}
+    catch(e2){
+      camNote("Camera permission was blocked. Allow camera access for this page, or upload a video of your set instead.");
+      toast("Camera blocked — upload a video instead.");
+      return false;
+    }
+  }
+  video.srcObject=cam.stream;video.removeAttribute("src");video.muted=true;
+  try{await video.play()}catch(e){}
+  cam.mirror=(cam.facing==="user");
+  setStageMode("preview");applyMirror();
+  camNote(formCfg.hint);
+  loadPose();startPoseLoop();
+  return true;
+}
+function stopStream(){
+  if(cam.stream){cam.stream.getTracks().forEach(function(t){t.stop()});cam.stream=null}
+  video.srcObject=null;
+}
+function cameraOff(){
+  cancelCountdown();
+  if(cam.recorder&&cam.recorder.state!=="inactive")cam.recorder.stop();
+  stopStream();clearInterval(cam.recTimer);
+  clearPoseCanvas();setStageMode("idle");camNote("");
+}
+$("camOnBtn").onclick=startCamera;
+$("camOffBtn").onclick=cameraOff;
+$("flipBtn").onclick=async function(){
+  cam.facing=cam.facing==="environment"?"user":"environment";
+  await startCamera();
+};
+$("mirrorToggle").onclick=function(){cam.mirror=!cam.mirror;applyMirror()};
+$("skeletonToggle").onclick=function(){
+  cam.skeleton=!cam.skeleton;
+  $("skeletonToggle").classList.toggle("on",cam.skeleton);
+  if(!cam.skeleton)clearPoseCanvas();else{loadPose();startPoseLoop()}
+};
+$("countdownToggle").onclick=function(){
+  cam.countdown=!cam.countdown;
+  $("countdownToggle").classList.toggle("on",cam.countdown);
+};
+
+/* Recording */
+function cancelCountdown(){
+  clearInterval(cam.countTimer);cam.countTimer=null;
+  $("countdown").className="countdown";
+}
+$("recordBtn").onclick=function(){
+  if(cam.mode!=="preview")return;
+  if(!cam.countdown){beginRecording();return}
+  var n=3,el=$("countdown");
+  el.textContent=n;el.className="countdown show";
+  beepShort(660);
+  cam.countTimer=setInterval(function(){
+    n--;
+    if(n<=0){cancelCountdown();beginRecording()}
+    else{el.textContent=n;beepShort(660)}
+  },1000);
+};
+function beepShort(freq){
+  try{
+    var ctx=beep._c||(beep._c=new (window.AudioContext||window.webkitAudioContext)());
+    if(ctx.state==="suspended")ctx.resume();
+    var o=ctx.createOscillator(),g=ctx.createGain();
+    o.frequency.value=freq;o.connect(g);g.connect(ctx.destination);
+    g.gain.setValueAtTime(0.15,ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+0.15);
+    o.start();o.stop(ctx.currentTime+0.16);
+  }catch(e){}
+}
+function beginRecording(){
+  if(!cam.stream)return;
+  metrics=freshMetrics();paintLive(null);
+  $("reportCard").style.display="none";$("logFilmedBtn").style.display="none";
+  cam.chunks=[];
+  var mime="";
+  ["video/mp4","video/webm;codecs=vp9","video/webm;codecs=vp8","video/webm"].forEach(function(m){
+    if(!mime&&window.MediaRecorder&&MediaRecorder.isTypeSupported(m))mime=m;
+  });
+  try{cam.recorder=new MediaRecorder(cam.stream,mime?{mimeType:mime}:undefined)}
+  catch(e){toast("Recording isn't supported in this browser — upload a video instead.");return}
+  cam.recorder.ondataavailable=function(e){if(e.data&&e.data.size)cam.chunks.push(e.data)};
+  cam.recorder.onstop=finishRecording;
+  cam.recorder.start(250);
+  cam.recStart=Date.now();
+  setStageMode("recording");applyMirror();
+  beepShort(990);
+  if(navigator.vibrate)navigator.vibrate(60);
+  try{if(navigator.wakeLock)navigator.wakeLock.request("screen")}catch(e){}
+  clearInterval(cam.recTimer);
+  cam.recTimer=setInterval(function(){
+    $("recTime").textContent=fmt(Math.floor((Date.now()-cam.recStart)/1000));
+  },250);
+  $("recTime").textContent="0:00";
+  loadPose();startPoseLoop();
+}
+$("stopBtn").onclick=function(){
+  if(cam.recorder&&cam.recorder.state!=="inactive")cam.recorder.stop();
+};
+function finishRecording(){
+  clearInterval(cam.recTimer);beepShort(520);
+  var type=(cam.chunks[0]&&cam.chunks[0].type)||"video/webm";
+  var blob=new Blob(cam.chunks,{type:type});
+  showPlayback(blob,type.indexOf("mp4")>-1?"mp4":"webm");
+  /* report from live tracking if we got samples; otherwise offer scan */
+  if(metrics.samples.length>8)buildReport();
+  else camNote("Recorded. Skeleton tracking didn't catch enough of that set — tap Analyse my form to scan the video.");
+}
+function showPlayback(blob,ext){
+  if(cam.blobUrl)URL.revokeObjectURL(cam.blobUrl);
+  cam.blobUrl=URL.createObjectURL(blob);
+  stopStream();
+  video.srcObject=null;video.src=cam.blobUrl;video.muted=false;video.loop=false;
+  var dl=$("downloadBtn");dl.href=cam.blobUrl;dl.download="form-check-"+formCfg.label.toLowerCase().replace(/\s+/g,"-")+"."+ext;
+  setStageMode("playback");applyMirror();clearPoseCanvas();
+  video.onloadedmetadata=function(){paintPlaybar()};
+  paintPlaybar();
+  loadPose();startPoseLoop();
+}
+$("againBtn").onclick=async function(){
+  metrics=freshMetrics();paintLive(null);
+  $("reportCard").style.display="none";$("logFilmedBtn").style.display="none";
+  await startCamera();
+};
+/* Upload */
+function pickVideo(){$("videoFile").click()}
+$("uploadBtn").onclick=pickVideo;
+$("uploadBtn2").onclick=pickVideo;
+$("videoFile").onchange=function(){
+  var f=$("videoFile").files[0];if(!f)return;
+  metrics=freshMetrics();paintLive(null);
+  $("reportCard").style.display="none";$("logFilmedBtn").style.display="none";
+  showPlayback(f,(f.name.split(".").pop()||"mp4").toLowerCase());
+  camNote("Video loaded. Tap Analyse my form and I'll scan it frame by frame.");
+  $("videoFile").value="";
+};
+/* Playback controls */
+$("playBtn").onclick=function(){
+  if(video.paused){video.play()}else{video.pause()}
+};
+video.addEventListener("play",function(){$("playBtn").textContent="Pause";startPoseLoop()});
+video.addEventListener("pause",function(){$("playBtn").textContent="Play"});
+video.addEventListener("timeupdate",paintPlaybar);
+video.addEventListener("loadedmetadata",paintPlaybar);
+function paintPlaybar(){
+  var d=video.duration&&isFinite(video.duration)?video.duration:0;
+  if(document.activeElement!==$("seekBar"))$("seekBar").value=d?Math.round(video.currentTime/d*1000):0;
+  $("playTime").textContent=fmt(Math.floor(video.currentTime||0))+" / "+fmt(Math.floor(d));
+}
+$("seekBar").addEventListener("input",function(){
+  var d=video.duration;if(d&&isFinite(d))video.currentTime=$("seekBar").value/1000*d;
+});
+document.querySelectorAll("#speeds button").forEach(function(b){
+  b.onclick=function(){
+    video.playbackRate=parseFloat(b.dataset.speed);
+    document.querySelectorAll("#speeds button").forEach(function(c){c.classList.toggle("on",c===b)});
+  };
+});
+video.addEventListener("click",function(){
+  if(cam.mode==="playback")$("playBtn").click();
+});
+/* Pose tracking (MediaPipe Pose, loaded on demand) */
+var pose=null,poseReady=false,poseLoading=false,poseBusy=false,poseLoopOn=false,lastPoseAt=0;
+var POSE_CONNECTIONS=[[11,12],[11,13],[13,15],[12,14],[14,16],[11,23],[12,24],[23,24],[23,25],[25,27],[24,26],[26,28],[27,29],[28,30],[27,31],[28,32],[0,11],[0,12]];
+function loadPose(){
+  if(poseReady||poseLoading||!cam.skeleton)return;
+  poseLoading=true;
+  var s=document.createElement("script");
+  s.src="https://cdn.jsdelivr.net/npm/@mediapipe/pose@0.5.1675469404/pose.js";
+  s.onload=function(){
+    try{
+      pose=new Pose({locateFile:function(f){return "https://cdn.jsdelivr.net/npm/@mediapipe/pose@0.5.1675469404/"+f}});
+      pose.setOptions({modelComplexity:1,smoothLandmarks:true,minDetectionConfidence:0.5,minTrackingConfidence:0.5});
+      pose.onResults(onPoseResults);
+      poseReady=true;poseLoading=false;
+      startPoseLoop();
+    }catch(e){poseLoading=false;poseUnavailable()}
+  };
+  s.onerror=function(){poseLoading=false;poseUnavailable()};
+  document.head.appendChild(s);
+}
+function poseUnavailable(){
+  if(cam.mode==="preview"||cam.mode==="recording")
+    camNote("Skeleton tracking couldn't load (needs internet). Recording still works — review your form in slow-mo after.");
+  $("posePill").className="hudpill";
+}
+function startPoseLoop(){
+  if(poseLoopOn)return;
+  poseLoopOn=true;
+  requestAnimationFrame(poseTick);
+}
+async function poseTick(){
+  if(cam.mode==="idle"){poseLoopOn=false;return}
+  requestAnimationFrame(poseTick);
+  if(!poseReady||!cam.skeleton||poseBusy||cam.scanning)return;
+  if(video.readyState<2||video.videoWidth===0)return;
+  if(cam.mode==="playback"&&video.paused)return;
+  var now=performance.now();
+  if(now-lastPoseAt<66)return; /* ~15fps is plenty for form */
+  lastPoseAt=now;poseBusy=true;
+  try{await pose.send({image:video})}catch(e){poseReady=false;poseUnavailable()}
+  poseBusy=false;
+}
+function clearPoseCanvas(){
+  var r=$("stage").getBoundingClientRect();
+  poseCanvas.width=r.width;poseCanvas.height=r.height;
+  pctx.clearRect(0,0,poseCanvas.width,poseCanvas.height);
+}
+function angleAt(a,b,c){
+  if(!a||!b||!c)return null;
+  var v1={x:a.x-b.x,y:a.y-b.y},v2={x:c.x-b.x,y:c.y-b.y};
+  var m1=Math.hypot(v1.x,v1.y),m2=Math.hypot(v2.x,v2.y);
+  if(!m1||!m2)return null;
+  var cos=Math.max(-1,Math.min(1,(v1.x*v2.x+v1.y*v2.y)/(m1*m2)));
+  return Math.acos(cos)*180/Math.PI;
+}
+function vis(lm,i){return lm[i]&&(lm[i].visibility===undefined||lm[i].visibility>0.45)}
+function sideAngle(lm,joint,side){
+  var s=side==="L"?{sh:11,el:13,wr:15,hip:23,knee:25,ank:27}:{sh:12,el:14,wr:16,hip:24,knee:26,ank:28};
+  if(joint==="elbow")return vis(lm,s.sh)&&vis(lm,s.el)&&vis(lm,s.wr)?angleAt(lm[s.sh],lm[s.el],lm[s.wr]):null;
+  if(joint==="knee")return vis(lm,s.hip)&&vis(lm,s.knee)&&vis(lm,s.ank)?angleAt(lm[s.hip],lm[s.knee],lm[s.ank]):null;
+  return null;
+}
+function bodyLineAngle(lm){
+  var vals=[];
+  [["L",11,23,27],["R",12,24,28]].forEach(function(s){
+    if(vis(lm,s[1])&&vis(lm,s[2])&&vis(lm,s[3]))vals.push(angleAt(lm[s[1]],lm[s[2]],lm[s[3]]));
+  });
+  return vals.length?Math.min.apply(null,vals):null;
+}
+function drawSkeleton(lm){
+  var stage=$("stage"),W=stage.clientWidth,H=stage.clientHeight;
+  if(poseCanvas.width!==W||poseCanvas.height!==H){poseCanvas.width=W;poseCanvas.height=H}
+  pctx.clearRect(0,0,W,H);
+  if(!lm||!cam.skeleton)return;
+  var vw=video.videoWidth||16,vh=video.videoHeight||9;
+  var scale=Math.max(W/vw,H/vh),dw=vw*scale,dh=vh*scale,ox=(W-dw)/2,oy=(H-dh)/2;
+  function X(p){return ox+p.x*dw} function Y(p){return oy+p.y*dh}
+  pctx.lineWidth=3;pctx.strokeStyle="rgba(185,242,75,.92)";pctx.lineCap="round";
+  POSE_CONNECTIONS.forEach(function(pair){
+    var a=lm[pair[0]],b=lm[pair[1]];
+    if(!a||!b||(a.visibility!==undefined&&a.visibility<0.4)||(b.visibility!==undefined&&b.visibility<0.4))return;
+    pctx.beginPath();pctx.moveTo(X(a),Y(a));pctx.lineTo(X(b),Y(b));pctx.stroke();
+  });
+  pctx.fillStyle="#fff";
+  lm.forEach(function(p,i){
+    if(i<11||(p.visibility!==undefined&&p.visibility<0.4))return;
+    pctx.beginPath();pctx.arc(X(p),Y(p),4,0,Math.PI*2);pctx.fill();
+  });
+}
+function currentTimeSec(){
+  if(cam.mode==="recording")return (Date.now()-cam.recStart)/1000;
+  if(cam.mode==="playback")return video.currentTime||0;
+  return performance.now()/1000;
+}
+function onPoseResults(res){
+  var lm=res&&res.poseLandmarks;
+  if(!lm){
+    drawSkeleton(null);
+    if(cam.mode==="preview"||cam.mode==="recording"){
+      $("posePill").textContent="Get your whole body in frame";
+      $("posePill").className="hudpill show";
+    }
+    return;
+  }
+  $("posePill").className="hudpill";
+  drawSkeleton(lm);
+  var tracking=(cam.mode==="recording"||cam.scanning);
+  processPose(lm,currentTimeSec(),tracking);
+}
+function processPose(lm,t,tracking){
+  var cfg=formCfg;
+  var aL=cfg.joint?sideAngle(lm,cfg.joint,"L"):null;
+  var aR=cfg.joint?sideAngle(lm,cfg.joint,"R"):null;
+  var angles=[aL,aR].filter(function(a){return a!==null});
+  var angle=angles.length?angles.reduce(function(s,a){return s+a},0)/angles.length:null;
+  var sym=(aL!==null&&aR!==null)?Math.abs(aL-aR):null;
+  var body=bodyLineAngle(lm);
+  paintLive({angle:angle,body:body});
+  if(!tracking)return;
+  if(t-metrics.lastT<0.06&&metrics.samples.length)return;
+  metrics.lastT=t;
+  metrics.samples.push({t:t,angle:angle,body:body,sym:sym});
+  metrics.totalFrames++;
+  if(body!==null&&body>162)metrics.goodFrames++;
+  if(cfg.hold){
+    if(body!==null&&body>160){
+      if(!metrics.holdStart)metrics.holdStart=t;
+      metrics.holdBest=Math.max(metrics.holdBest,t-metrics.holdStart);
+    }else metrics.holdStart=0;
+    paintLive({angle:angle,body:body});
+    liveCue(body===null?null:(body>168?["Straight line — hold it",false]:body>155?["Hips drifting — squeeze your glutes",true]:["Hips sagging or piked — reset your line",true]));
+    return;
+  }
+  if(angle===null)return;
+  metrics.deepest=Math.min(metrics.deepest,angle);
+  metrics.repPeak=Math.max(metrics.repPeak,angle);
+  if(metrics.phase==="up"&&angle<cfg.down){
+    metrics.phase="down";metrics.repStart=t;metrics.repMin=angle;
+  }else if(metrics.phase==="down"){
+    metrics.repMin=Math.min(metrics.repMin,angle);
+    if(angle>cfg.up){
+      metrics.phase="up";
+      metrics.reps.push({t:metrics.repStart,end:t,min:Math.round(metrics.repMin),
+        dur:Math.max(0.1,t-metrics.repStart),peak:Math.round(metrics.repPeak)});
+      metrics.repPeak=angle;
+      if(cam.mode==="recording")beepShort(1180);
+      paintLive({angle:angle,body:body});
+    }
+  }
+  /* live cue */
+  if(cfg.bodyCheck&&body!==null&&body<150)liveCue(["Hips sagging — squeeze glutes, ribs down",true]);
+  else if(metrics.phase==="down"&&angle>cfg.depthGood+12)liveCue(["Go deeper",true]);
+  else if(metrics.phase==="down")liveCue(["Good depth — drive up",false]);
+  else if(angle>cfg.up)liveCue(["Full lockout. Next rep",false]);
+  else liveCue(null);
+}
+var cueTimer=null;
+function liveCue(c){
+  var el=$("cuePill");
+  if(!c){el.className="cuepill";return}
+  el.textContent=c[0];
+  el.className="cuepill show"+(c[1]?" warn":"");
+  clearTimeout(cueTimer);
+  cueTimer=setTimeout(function(){el.className="cuepill"},2200);
+}
+function paintLive(v){
+  var cfg=formCfg;
+  $("repCount").textContent=cfg.hold?Math.floor(metrics.holdBest):metrics.reps.length;
+  $("liveReps").textContent=cfg.hold?(Math.floor(metrics.holdBest)+"s"):metrics.reps.length;
+  if(v&&v.angle!==null&&v.angle!==undefined&&!cfg.hold)$("liveAngle").textContent=Math.round(v.angle)+"°";
+  else if(cfg.hold)$("liveAngle").textContent=Math.floor(metrics.holdBest)+"s";
+  $("liveDepth").textContent=metrics.deepest<900?Math.round(metrics.deepest)+"°":"—";
+  if(v&&v.body!==null&&v.body!==undefined)$("liveBody").textContent=v.body>168?"Straight":v.body>155?"Nearly":"Sagging";
+}
+/* Scan a recorded/uploaded video frame by frame */
+$("analyseBtn").onclick=async function(){
+  if(cam.mode!=="playback"||cam.scanning)return;
+  loadPose();
+  var waited=0;
+  while(!poseReady&&waited<8000){await new Promise(function(r){setTimeout(r,250)});waited+=250}
+  if(!poseReady){toast("Form tracking couldn't load — check your internet and try again.");return}
+  var dur=video.duration;
+  if(!dur||!isFinite(dur)){toast("That video's length couldn't be read.");return}
+  cam.scanning=true;
+  metrics=freshMetrics();paintLive(null);
+  $("reportCard").style.display="none";
+  $("scanbar").className="scanbar show";
+  $("analyseBtn").disabled=true;$("analyseBtn").textContent="Analysing…";
+  video.pause();
+  var step=Math.max(0.12,Math.min(0.3,dur/240));
+  for(var t=0;t<=dur;t+=step){
+    await seekTo(Math.min(t,dur-0.01));
+    poseBusy=true;
+    try{await pose.send({image:video})}catch(e){}
+    poseBusy=false;
+    $("scanFill").style.width=Math.round(t/dur*100)+"%";
+    $("scanLabel").textContent="Scanning your video… "+Math.round(t/dur*100)+"%";
+  }
+  /* flush a rep that ends at the last frame */
+  if(metrics.phase==="down"&&formCfg.joint){
+    metrics.reps.push({t:metrics.repStart,end:dur,min:Math.round(metrics.repMin),
+      dur:Math.max(0.1,dur-metrics.repStart),peak:Math.round(metrics.repPeak)});
+    metrics.phase="up";
+  }
+  cam.scanning=false;
+  $("scanbar").className="scanbar";
+  $("analyseBtn").disabled=false;$("analyseBtn").textContent="Analyse my form";
+  await seekTo(0);paintPlaybar();paintLive(null);
+  buildReport();
+};
+function seekTo(t){
+  return new Promise(function(resolve){
+    var done=false;
+    function fin(){if(!done){done=true;video.removeEventListener("seeked",fin);resolve()}}
+    video.addEventListener("seeked",fin);
+    video.currentTime=t;
+    setTimeout(fin,700);
+  });
+}
+/* Report */
+function avg(arr){return arr.length?arr.reduce(function(s,a){return s+a},0)/arr.length:null}
+function buildReport(){
+  var cfg=formCfg,m=metrics;
+  var checks=[],scoreParts=[];
+  function add(label,status,detail,weight){
+    checks.push({label:label,status:status,detail:detail});
+    if(status!=="na")scoreParts.push({v:status==="pass"?1:status==="warn"?0.45:0,w:weight||1});
+  }
+  if(m.samples.length<6){
+    $("reportCard").style.display="block";
+    $("scoreBig").textContent="—";
+    $("reportTitle").textContent="Couldn't read that set";
+    $("reportSub").textContent="Your body wasn't clear enough in frame. Prop the phone further back, "+cfg.view.toLowerCase()+", whole body visible, good light — then film again.";
+    $("reportChecks").innerHTML="";$("repList").innerHTML="";
+    $("reportCard").scrollIntoView({behavior:"smooth",block:"nearest"});
+    return;
+  }
+  var bodyVals=m.samples.map(function(s){return s.body}).filter(function(v){return v!==null});
+  var bodyGood=bodyVals.length?bodyVals.filter(function(v){return v>162}).length/bodyVals.length:null;
+  var symVals=m.samples.map(function(s){return s.sym}).filter(function(v){return v!==null});
+  var symAvg=avg(symVals);
+  if(cfg.hold){
+    add("Hold time",m.holdBest>=30?"pass":m.holdBest>=15?"warn":"fail",
+      "Best clean hold "+Math.floor(m.holdBest)+"s"+(m.holdBest>=30?" — strong.":m.holdBest>=15?" — build toward 45s.":" — short holds with perfect line beat long saggy ones."),2);
+  }else{
+    var n=m.reps.length;
+    add("Reps counted",n>0?"pass":"fail",
+      n>0?n+" full reps detected.":"No full reps detected — either the set was partial reps, or your "+cfg.joint+" left the frame.",1);
+    if(n>0){
+      var depths=m.reps.map(function(r){return r.min});
+      var deepAvg=avg(depths),shallow=m.reps.filter(function(r){return r.min>cfg.depthGood+10}).length;
+      add("Depth / range",shallow===0?"pass":shallow<=Math.ceil(n/3)?"warn":"fail",
+        "Deepest "+cfg.joint+" angle averaged "+Math.round(deepAvg)+"° (target under "+cfg.depthGood+"°)."+
+        (shallow? " "+shallow+" rep"+(shallow>1?"s were":" was")+" shallow — "+cfg.checks[0].toLowerCase()+".":" Every rep hit depth."),2);
+      var peaks=m.reps.map(function(r){return r.peak});
+      var lockAvg=avg(peaks);
+      add("Full lockout",lockAvg>cfg.up?"pass":"warn",
+        "You extended to about "+Math.round(lockAvg)+"° between reps"+(lockAvg>cfg.up?" — full range, nice.":" — straighten fully at the top of each rep."),1);
+      var tempo=avg(m.reps.map(function(r){return r.dur}));
+      add("Tempo",tempo>=1.2&&tempo<=5?"pass":"warn",
+        "About "+tempo.toFixed(1)+"s per rep"+(tempo<1.2?" — too fast, you're bouncing. Slow the lowering phase to 2 seconds.":tempo>5?" — very slow; fine for control, but keep tension.":" — controlled."),1);
+    }
+  }
+  if(cfg.bodyCheck||cfg.hold){
+    if(bodyGood===null)add("Body line","na","Couldn't see shoulder-to-ankle line — film side-on with head and heels in frame.");
+    else add("Body line",bodyGood>0.8?"pass":bodyGood>0.55?"warn":"fail",
+      "Straight line for "+Math.round(bodyGood*100)+"% of the set."+(bodyGood>0.8?" Locked in.":" Squeeze glutes and brace your core so hips don't sag."),2);
+  }
+  if(symAvg!==null&&!cfg.hold){
+    add("Left / right balance",symAvg<14?"pass":"warn",
+      "Sides differed by about "+Math.round(symAvg)+"° on average."+(symAvg<14?" Even.":" One side is doing more work — film front-on once to check, and slow down."),1);
+  }
+  var totW=scoreParts.reduce(function(s,p){return s+p.w},0);
+  var score=totW?Math.round(scoreParts.reduce(function(s,p){return s+p.v*p.w},0)/totW*100):0;
+  $("reportCard").style.display="block";
+  $("scoreBig").textContent=score;
+  $("scoreBig").style.color=score>=80?"var(--lime)":score>=55?"var(--amber)":"var(--red)";
+  $("reportTitle").textContent=cfg.label+(cfg.hold?" — "+Math.floor(m.holdBest)+"s hold":" — "+m.reps.length+" reps");
+  $("reportSub").textContent=score>=80?"Clean set. Add reps or a harder variation next time.":
+    score>=55?"Solid — fix the amber bits and it jumps fast.":
+    "Good that you filmed it. Fix one thing below, then re-film the same set.";
+  $("reportChecks").innerHTML=checks.map(function(c){
+    var badge=c.status==="pass"?"✓":c.status==="warn"?"!":c.status==="na"?"–":"✕";
+    var cls=c.status==="pass"?"":c.status==="na"?" na":" warn";
+    return '<div class="checkrow"><div class="checkbadge'+cls+'">'+badge+'</div><div><b>'+esc(c.label)+'</b><small>'+esc(c.detail)+'</small></div></div>';
+  }).join("");
+  var rl=$("repList");rl.innerHTML="";
+  m.reps.forEach(function(r,i){
+    var b=document.createElement("button");
+    var shallow=r.min>cfg.depthGood+10;
+    if(shallow)b.className="shallow";
+    b.innerHTML="Rep "+(i+1)+"<small>"+r.min+"° deep · "+r.dur.toFixed(1)+"s"+(shallow?" · shallow":"")+"</small>";
+    b.onclick=function(){if(cam.mode==="playback"){video.currentTime=Math.max(0,r.t);video.play()}};
+    rl.appendChild(b);
+  });
+  var logBtn=$("logFilmedBtn");
+  if(cfg.hold&&m.holdBest>=5){logBtn.style.display="block";logBtn.textContent="Log this "+Math.floor(m.holdBest)+"s hold to today's workout"}
+  else if(m.reps.length){logBtn.style.display="block";logBtn.textContent="Log these "+m.reps.length+" reps to today's workout"}
+  else logBtn.style.display="none";
+  paintLive(null);
+  $("reportCard").scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+$("logFilmedBtn").onclick=function(){
+  var ex=exByName(formCfg.name);if(!ex)return;
+  var amount=formCfg.hold?Math.floor(metrics.holdBest):metrics.reps.length;
+  if(!amount)return;
+  addExercise(ex,1,amount,0,true);
+  renderAll();
+  toast(formCfg.label+" logged — "+amount+(formCfg.hold?"s hold":" reps")+".");
+  $("logFilmedBtn").style.display="none";
+};
+/* ---------- Workout ideas ---------- */
+var IDEA_FOCUS={
+ "Push":["Chest","Shoulders","Triceps"],
+ "Pull":["Back","Biceps","Forearms"],
+ "Legs":["Legs","Glutes","Calves"],
+ "Upper body":["Chest","Back","Shoulders","Biceps","Triceps"],
+ "Full body":["Chest","Back","Legs","Glutes","Shoulders","Core"],
+ "Core":["Core"]
+};
+var IDEA_KIT={
+ "Bodyweight":["None","Bench","Bar","Bars"],
+ "Home kit":["None","Bench","Bar","Bars","Dumbbells","Kettlebell"],
+ "Full gym":null
+};
+var ideaSel={focus:"Full body",time:30,kit:"Bodyweight"};
+var ideaSeed=0,currentIdea=[];
+function buildIdeaPick(id,items,key,fmt){
+  var el=$(id);
+  items.forEach(function(it){
+    var b=document.createElement("button");b.textContent=fmt?fmt(it):it;
+    if(String(ideaSel[key])===String(it))b.className="sel";
+    b.onclick=function(){
+      ideaSel[key]=it;
+      Array.prototype.forEach.call(el.children,function(c){c.classList.toggle("sel",c===b)});
+      generateIdea(false);
+    };
+    el.appendChild(b);
+  });
+}
+buildIdeaPick("ideaFocus",Object.keys(IDEA_FOCUS),"focus");
+buildIdeaPick("ideaTime",[15,30,45],"time",function(t){return t+" min"});
+buildIdeaPick("ideaKit",Object.keys(IDEA_KIT),"kit");
+function seededShuffle(arr,seed){
+  var a=arr.slice(),s=seed*9301+49297;
+  function rnd(){s=(s*9301+49297)%233280;return s/233280}
+  for(var i=a.length-1;i>0;i--){var j=Math.floor(rnd()*(i+1));var tmp=a[i];a[i]=a[j];a[j]=tmp}
+  return a;
+}
+function generateIdea(shuffle){
+  if(shuffle)ideaSeed++;
+  var muscles=IDEA_FOCUS[ideaSel.focus],kit=IDEA_KIT[ideaSel.kit];
+  var pool=EX.filter(function(ex){
+    return muscles.indexOf(ex[1])>-1&&(!kit||kit.indexOf(ex[2])>-1);
+  });
+  var count=ideaSel.time===15?4:ideaSel.time===30?5:6;
+  var sets=ideaSel.time===15?2:ideaSel.time===30?3:4;
+  /* one exercise per muscle first for balance, then fill */
+  var shuffled=seededShuffle(pool,ideaSeed+ideaSel.time+ideaSel.focus.length);
+  var picked=[],usedMuscle={};
+  shuffled.forEach(function(ex){
+    if(picked.length<count&&!usedMuscle[ex[1]]){picked.push(ex);usedMuscle[ex[1]]=1}
+  });
+  shuffled.forEach(function(ex){
+    if(picked.length<count&&picked.indexOf(ex)===-1)picked.push(ex);
+  });
+  /* compounds (push/pull/squat/hinge) before curls/raises/holds */
+  var order={Push:0,Pull:0,Squat:0,Hinge:0,Curl:1,Raise:1,Hold:2};
+  picked.sort(function(a,b){return (order[a[3]]||0)-(order[b[3]]||0)});
+  if(picked.length<count)sets+=1; /* small pool: an extra set fills the time */
+  currentIdea=picked.map(function(ex){
+    return {ex:ex,sets:sets,reps:ex[4]==="hold"?30:(ex[3]==="Curl"||ex[3]==="Raise"?12:10)};
+  });
+  $("ideaEyebrow").textContent=shuffle?"Fresh idea":"Today's idea";
+  $("ideaTitle").textContent=ideaSel.focus+" · "+ideaSel.time+" min";
+  $("ideaSub").textContent=sets+" sets each · rest 60–90s between sets · "+(ideaSel.kit==="Bodyweight"?"bodyweight only (bar helps for pull)":ideaSel.kit.toLowerCase());
+  var wrap=$("ideaList");wrap.innerHTML="";
+  currentIdea.forEach(function(item,i){
+    var row=document.createElement("div");row.className="idea-row";
+    row.innerHTML='<div class="idea-num">'+(i+1)+'</div><div class="grow"><b>'+esc(item.ex[0])+'</b>'+
+      '<small>'+item.sets+" × "+item.reps+(item.ex[4]==="hold"?" sec":" reps")+" · "+esc(item.ex[1])+" · "+esc(item.ex[5])+'</small></div>';
+    var film=document.createElement("button");film.className="btn secondary";film.textContent="Film form";
+    film.onclick=function(){filmExercise(item.ex[0])};
+    var add=document.createElement("button");add.className="btn ghost";add.textContent="Add";
+    add.onclick=function(){
+      addExercise(item.ex,item.sets,item.reps,0,false);renderAll();
+      toast(item.ex[0]+" added to today's workout.");
+    };
+    row.appendChild(film);row.appendChild(add);
+    wrap.appendChild(row);
+  });
+}
+$("ideaGenBtn").onclick=function(){generateIdea(true)};
+$("ideaShuffleBtn").onclick=function(){generateIdea(true)};
+$("ideaAddAll").onclick=function(){
+  if(!currentIdea.length)return;
+  currentIdea.forEach(function(item){addExercise(item.ex,item.sets,item.reps,0,false)});
+  renderAll();switchView("workout");
+  toast(ideaSel.focus+" workout loaded — tick sets off, film a set when you want a form check.");
+};
+/* today's focus rotates by weekday so there's always an idea waiting */
+(function(){
+  var rotation=["Push","Pull","Legs","Upper body","Full body","Core","Full body"];
+  ideaSel.focus=rotation[new Date().getDay()];
+  Array.prototype.forEach.call($("ideaFocus").children,function(c){
+    c.classList.toggle("sel",c.textContent===ideaSel.focus);
+  });
+  generateIdea(false);
+})();
 /* ---------- Tabs / init ---------- */
-function switchView(v){
-  document.querySelectorAll("nav.tabs button").forEach(function(b){b.classList.toggle("active",b.dataset.view===v)});
+function switchView(v,scrollId){
+  document.querySelectorAll("nav.tabs button").forEach(function(b){
+    b.classList.toggle("active",b.dataset.view===v&&(scrollId?b.dataset.scroll===scrollId:!b.dataset.scroll));
+  });
   document.querySelectorAll(".view").forEach(function(s){s.classList.toggle("active",s.id==="view-"+v)});
+  if(scrollId){var el=$(scrollId);if(el){el.scrollIntoView({behavior:"smooth",block:"start"});return}}
   window.scrollTo({top:0,behavior:"smooth"});
 }
-document.querySelectorAll("nav.tabs button").forEach(function(b){b.onclick=function(){switchView(b.dataset.view)}});
+document.querySelectorAll("nav.tabs button").forEach(function(b){
+  b.onclick=function(){switchView(b.dataset.view,b.dataset.scroll||null)};
+});
 function renderAll(){renderSession();renderToday();renderHistory();renderProgress();renderLibrary()}
+setFormExercise(FORM_EX[0],false);
+setStageMode("idle");
 $("todayLine").textContent=new Date().toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"long"});
 renderAll();
 </script>
