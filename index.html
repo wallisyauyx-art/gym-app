@@ -30,9 +30,22 @@ h1,h2,h3{font-family:Archivo,Manrope,sans-serif;margin:0;letter-spacing:-.02em}
 .stat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:10px 16px;text-align:center;min-width:86px}
 .stat b{font-family:Archivo;font-size:1.5rem;display:block;line-height:1}
 .stat small{color:var(--muted);font-weight:700}
-nav.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
-nav.tabs button{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:10px 18px;font-weight:800;color:var(--muted)}
-nav.tabs button.active{background:var(--lime);color:var(--lime-ink);border-color:var(--lime)}
+nav.tabs{position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:6px;margin-bottom:20px;box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
+.tab-indicator{position:absolute;top:0;left:0;width:0;height:0;background:var(--lime);border-radius:14px;transition:transform .34s cubic-bezier(.22,1,.36,1),width .34s cubic-bezier(.22,1,.36,1),height .34s cubic-bezier(.22,1,.36,1);will-change:transform,width}
+nav.tabs button{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:8px;background:transparent;border:0;border-radius:14px;padding:11px 6px;min-height:48px;font-weight:800;font-size:.94rem;color:var(--muted);transition:color .2s ease;-webkit-tap-highlight-color:transparent}
+nav.tabs button svg{width:20px;height:20px;flex:none;transition:transform .18s ease}
+nav.tabs button:hover{color:var(--text)}
+nav.tabs button:active svg{transform:scale(.88)}
+nav.tabs button:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+nav.tabs button.active{color:var(--lime-ink)}
+nav.tabs .badge{position:absolute;top:5px;right:6px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:var(--lime);color:var(--lime-ink);font-size:.72rem;font-weight:900;line-height:1;display:grid;place-items:center}
+nav.tabs .badge:empty{display:none}
+nav.tabs button.active .badge{background:var(--lime-ink);color:var(--lime)}
+@media(max-width:680px){
+  nav.tabs{grid-template-columns:repeat(3,1fr);border-radius:18px}
+  nav.tabs button{flex-direction:column;gap:3px;padding:9px 2px;min-height:58px;font-size:.78rem}
+  nav.tabs button svg{width:21px;height:21px}
+}
 .view{display:none}.view.active{display:block}
 .grid{display:grid;grid-template-columns:1.25fr .85fr;gap:16px;align-items:start}
 @media(max-width:860px){.grid{grid-template-columns:1fr}}
@@ -52,7 +65,7 @@ textarea:focus,input:focus,select:focus{outline:2px solid var(--lime);outline-of
 .mic{width:52px;height:52px;border-radius:50%;background:var(--panel2);border:1px solid var(--line);display:grid;place-items:center;flex:none}
 .mic.listening{background:var(--red);color:#2a0d09;border-color:var(--red);animation:pulse 1.2s infinite}
 @keyframes pulse{50%{transform:scale(1.08)}}
-@media(prefers-reduced-motion:reduce){.mic.listening{animation:none}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){.mic.listening{animation:none}html{scroll-behavior:auto}.tab-indicator,nav.tabs button,nav.tabs button svg{transition:none}}
 .examples{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 .examples button{background:#0d120f;border:1px dashed #33413a;color:var(--muted);border-radius:999px;padding:8px 14px;font-size:.88rem;font-weight:700;text-align:left}
 .examples button:hover{color:var(--text);border-color:var(--lime)}
@@ -224,12 +237,32 @@ table.sets input{width:74px;background:#0d120f;border:1px solid var(--line);bord
   </header>
 
   <nav class="tabs" aria-label="Sections">
-    <button data-view="form" class="active">Camera</button>
-    <button data-view="form" data-scroll="ideas">Workout ideas</button>
-    <button data-view="today">Log</button>
-    <button data-view="workout">Workout <span id="navCount"></span></button>
-    <button data-view="progress">Progress</button>
-    <button data-view="library">Exercises</button>
+    <span class="tab-indicator" id="tabIndicator" aria-hidden="true"></span>
+    <button data-view="form" class="active" aria-current="page">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+      <span>Camera</span>
+    </button>
+    <button data-view="form" data-scroll="ideas">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5A6 6 0 1 0 7.5 11.5c.8.8 1.3 1.5 1.5 2.5"/><path d="M9 18h6M10 22h4"/></svg>
+      <span>Ideas</span>
+    </button>
+    <button data-view="today">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12h6M9 16h4"/></svg>
+      <span>Log</span>
+    </button>
+    <button data-view="workout" id="navWorkout">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6.5 6.5v11M3.5 9.5v5M17.5 6.5v11M20.5 9.5v5M6.5 12h11"/></svg>
+      <span>Workout</span>
+      <span class="badge" id="navCount" aria-hidden="true"></span>
+    </button>
+    <button data-view="progress">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 20v-9M12 20V4M19 20v-6"/></svg>
+      <span>Progress</span>
+    </button>
+    <button data-view="library">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      <span>Exercises</span>
+    </button>
   </nav>
 
   <!-- CAMERA / FORM CHECK -->
@@ -865,7 +898,8 @@ function renderTotals(){
   $("totEx").textContent=t.ex;$("totSets").textContent=t.sets;
   $("totReps").textContent=t.reps;$("totVol").textContent=Math.round(t.vol).toLocaleString();
   $("statSets").textContent=t.sets;
-  $("navCount").textContent=t.ex?"("+t.ex+")":"";
+  $("navCount").textContent=t.ex?String(t.ex):"";
+  $("navWorkout").setAttribute("aria-label",t.ex?"Workout, "+t.ex+(t.ex===1?" exercise":" exercises"):"Workout");
 }
 function renderToday(){
   var t=sessionTotals(),list=$("todayList");
@@ -1793,10 +1827,22 @@ $("ideaAddAll").onclick=function(){
   generateIdea(false);
 })();
 /* ---------- Tabs / init ---------- */
+function moveTabIndicator(animate){
+  var active=document.querySelector("nav.tabs button.active"),ind=$("tabIndicator");
+  if(!active||!ind)return;
+  if(animate===false)ind.style.transition="none";
+  ind.style.width=active.offsetWidth+"px";
+  ind.style.height=active.offsetHeight+"px";
+  ind.style.transform="translate("+active.offsetLeft+"px,"+active.offsetTop+"px)";
+  if(animate===false)requestAnimationFrame(function(){ind.style.transition=""});
+}
 function switchView(v,scrollId){
   document.querySelectorAll("nav.tabs button").forEach(function(b){
-    b.classList.toggle("active",b.dataset.view===v&&(scrollId?b.dataset.scroll===scrollId:!b.dataset.scroll));
+    var on=b.dataset.view===v&&(scrollId?b.dataset.scroll===scrollId:!b.dataset.scroll);
+    b.classList.toggle("active",on);
+    if(on)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");
   });
+  moveTabIndicator(true);
   document.querySelectorAll(".view").forEach(function(s){s.classList.toggle("active",s.id==="view-"+v)});
   if(scrollId){var el=$(scrollId);if(el){el.scrollIntoView({behavior:"smooth",block:"start"});return}}
   window.scrollTo({top:0,behavior:"smooth"});
@@ -1804,11 +1850,14 @@ function switchView(v,scrollId){
 document.querySelectorAll("nav.tabs button").forEach(function(b){
   b.onclick=function(){switchView(b.dataset.view,b.dataset.scroll||null)};
 });
+window.addEventListener("resize",function(){moveTabIndicator(false)});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){moveTabIndicator(false)});
 function renderAll(){renderSession();renderToday();renderHistory();renderProgress();renderLibrary()}
 setFormExercise(FORM_EX[0],false);
 setStageMode("idle");
 $("todayLine").textContent=new Date().toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"long"});
 renderAll();
+moveTabIndicator(false);
 </script>
 </body>
 </html>
